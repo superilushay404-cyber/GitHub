@@ -113,6 +113,10 @@ namespace GitHub
                             Console.WriteLine("Empty input");
                         }
                     }
+                    else if (userInput == 5)
+                    {
+                        GetAccounts(accounts);
+                    }
                     else if (userInput == 0)
                     {
                         Console.WriteLine("Goodbye");
@@ -136,6 +140,7 @@ namespace GitHub
             Console.WriteLine("Enter 2 to add new file");
             Console.WriteLine("Enter 3 to make a new commit");
             Console.WriteLine("Enter 4 to make a new account");
+            Console.WriteLine("Enter 5 to see all accounts");
             Console.WriteLine("Enter 0 to stop the program");
         }
 
@@ -150,6 +155,34 @@ namespace GitHub
             }
 
             return null;
+        }
+
+        static void GetAccounts(List<Account> accounts)
+        {
+            int number = 1;
+            Account currentAccount = null;
+
+            foreach (Account account in accounts)
+            {
+                if (account.IsActive != true)
+                {
+                    Console.WriteLine($"{number}) {account.Name}");
+                    number++;
+                }
+                else
+                {
+                    currentAccount = account;
+                }
+            }
+
+            if (currentAccount != null)
+            {
+                Console.WriteLine($"Current account: {currentAccount.Name}");
+            }
+            else
+            {
+                Console.WriteLine("None of accounts are in use now");
+            }
         }
     }
 }
