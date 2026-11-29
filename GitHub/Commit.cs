@@ -5,7 +5,7 @@ namespace GitHub
         public Commit(string name, List<File> files) 
         {
             Name = name;
-            Files = files;
+            Files = files; 
         }
         
         public string Name { get; set; }

@@ -1,3 +1,4 @@
+using System.Net.Http.Headers;
 using System.Security.Cryptography.X509Certificates;
 
 namespace GitHub
@@ -8,6 +9,7 @@ namespace GitHub
         {
             List<Repository> repositories = new List<Repository>();
             List<File> files = new List<File>();
+            List<Account> accounts = new List<Account>();
             bool continueProgram = true;
 
             while (continueProgram)
@@ -69,7 +71,7 @@ namespace GitHub
                                 {
                                     if (filesForCommit.Count == 0)
                                     {
-                                        Console.WriteLine("You have to add atleast 1 file to the commit (canceling creation)");
+                                        Console.WriteLine("You have to add at least 1 file to the commit (canceling creation)");
                                         commitIsNotCompleted = false;
                                     }
                                     else
@@ -96,6 +98,21 @@ namespace GitHub
                             }
                         }
                     }
+                    else if (userInput == 4)
+                    {
+                        Console.WriteLine("Enter name of new account");
+                        string nameOfNewAccount = Console.ReadLine();
+
+                        if (!string.IsNullOrEmpty(nameOfNewAccount))
+                        {
+                            Account account = new Account(nameOfNewAccount);
+                            Console.WriteLine("Success");
+                        }
+                        else
+                        {
+                            Console.WriteLine("Empty input");
+                        }
+                    }
                     else if (userInput == 0)
                     {
                         Console.WriteLine("Goodbye");
@@ -118,6 +135,7 @@ namespace GitHub
             Console.WriteLine("Enter 1 to make a new repository");
             Console.WriteLine("Enter 2 to add new file");
             Console.WriteLine("Enter 3 to make a new commit");
+            Console.WriteLine("Enter 4 to make a new account");
             Console.WriteLine("Enter 0 to stop the program");
         }
 
