@@ -9,6 +9,8 @@
 
         public string Name { get; set; }
 
-        public List<Commit> Log { get; set; }
+        public List<File> Files { get; set; } = new List<File>();
+
+        public List<Branch> Branches { get; set; } = new List<Branch>();
     }
 }
