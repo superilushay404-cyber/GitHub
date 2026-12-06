@@ -9,12 +9,10 @@ namespace GitHub
     {
         static void Main(string[] args)
         {
+            Repository mainRepository = new Repository("Main");
             List<Repository> repositories = new List<Repository>();
             List<Account> accounts = new List<Account>();
             bool continueProgram = true;
-            Account mainAccount = new Account("Main");
-            Branch masterBranch = new Branch("Master");
-            repositories[0].Branches.Add(masterBranch);
 
             while (continueProgram)
             {
@@ -31,6 +29,10 @@ namespace GitHub
                         if (!string.IsNullOrEmpty(nameOfNewRepository))
                         {
                             Repository repository = new Repository(nameOfNewRepository);
+                            repositories.Add(repository);
+                            Branch masterBranch = new Branch("Master");
+                            repositories[0].Branches.Add(masterBranch);
+                            Account mainAccount = new Account("Main");
                             Console.WriteLine("Success");
                         }
                         else
@@ -183,6 +185,7 @@ namespace GitHub
                         if (!string.IsNullOrEmpty(nameOfNewAccount))
                         {
                             Account account = new Account(nameOfNewAccount);
+                            accounts.Add(account);
                             Console.WriteLine("Success");
                         }
                         else
@@ -354,6 +357,8 @@ namespace GitHub
 
                         if (findedBranch != null)
                         {
+                            int index = repositories[0].Branches.IndexOf(findedBranch);
+                            repositories[0].Branches[index] = repositories[0].Branches[0];
                             repositories[0].Branches[0] = findedBranch;
                             Console.WriteLine("Success");
                         }
@@ -395,6 +400,14 @@ namespace GitHub
                                         }
                                     }
                                 }
+                                else
+                                {
+                                    Console.WriteLine("This commit is not exists");
+                                }
+                            }
+                            else
+                            {
+                                Console.WriteLine("Input is not a number");
                             }
                         }
                         else
@@ -420,7 +433,49 @@ namespace GitHub
 
                             if (firstCommitIndex < secondCommitIndex)
                             {
+                                for (int i = 0; i < firstFindedCommit.Files.Count; i++)
+                                {
+                                    for (int j = 0; j < secondFindedCommit.Files.Count; j++)
+                                    {
+                                        if (firstFindedCommit.Files[i].Id == secondFindedCommit.Files[j].Id)
+                                        {
+                                            if (firstFindedCommit.Files[i].Text != secondFindedCommit.Files[j].Text)
+                                            {
+                                                Console.WriteLine($"File: {firstFindedCommit.Files[i].Name}, Text in first commit: {firstFindedCommit.Files[i].Text}, Text in second commit: {secondFindedCommit.Files[j].Text}");
+                                            }
+                                        }
 
+                                        if (firstFindedCommit.Files[i].Id == secondFindedCommit.Files[j].Id)
+                                        {
+                                            if (firstFindedCommit.Files[i].Name != secondFindedCommit.Files[j].Name)
+                                            {
+                                                Console.WriteLine($"Name of  first commit: {firstFindedCommit.Files[i].Name}, Name of second commit: {secondFindedCommit.Files[j].Name}");
+                                            }
+                                        }
+                                    }
+                                }
+
+                                for (int i = 0; i < secondFindedCommit.Files.Count; i++)
+                                {
+                                    int id = secondFindedCommit.Files[i].Id;
+                                    File findedFile = GetFileById(firstFindedCommit.Files, secondFindedCommit.Files[i].Id);
+
+                                    if (findedFile == null)
+                                    {
+                                        Console.WriteLine($"File: {secondFindedCommit.Files[i].Name} is not in first commit");
+                                    }
+                                }
+
+                                for (int i = 0; i < firstFindedCommit.Files.Count; i++)
+                                {
+                                    int id = firstFindedCommit.Files[i].Id;
+                                    File findedFile = GetFileById(secondFindedCommit.Files, firstFindedCommit.Files[i].Id);
+
+                                    if (findedFile == null)
+                                    {
+                                        Console.WriteLine($"File: {firstFindedCommit.Files[i].Name} is not in second commit");
+                                    }
+                                }
                             }
                             else
                             {

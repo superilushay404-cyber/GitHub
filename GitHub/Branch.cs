@@ -13,6 +13,6 @@
             Name = name;
         }
         public string Name { get; set; }
-        public List<Commit> Log { get; set; }
+        public List<Commit> Log { get; set; } = new List<Commit>();
     }
 }
